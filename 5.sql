@@ -63,4 +63,5 @@ FROM proxeirh_paraggelia;
 /*8 ΝΑ ΓΙΝΕΙ ΕΡΩΤΗΜΑ ΤΟ ΟΠΟΙΟ ΒΡΙΣΚΕΙ ΤΗΝ ΣΥΝΟΛΙΚΗ ΠΟΣΟΤΗΤΑ ΤΕΤΡΑΔΙΩΝ ΠΟΥ ΕΧΟΥΝ ΠΑΡΑΓΓΕΛΘΕΙ ΚΑΙ ΝΑ ΤΗΝ ΑΠΟΘΗΚΕΥΕΙ ΣΕ ΜΙΑ ΣΤΗΛΗ ΠΟΥ ΘΑ ΟΝΟΜΑΖΕΤΑΙ ΣΥΝΟΛΙΚΑ ΤΕΤΡΑΔΙΑ*/
 SELECT SUM(posotita_proiontos) AS "ΣΥΝΟΛΙΚΑ ΤΕΤΡΑΔΙΑ" 
 FROM proxeirh_paraggelia 
-WHERE proion = 'Tetradio';
+group by proion
+having proion= 'Tetradio';/*αντι για where βαζω having οταν εχω group by*/
