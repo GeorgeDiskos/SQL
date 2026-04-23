@@ -49,14 +49,14 @@ INSERT INTO car (model_name, hp, color) VALUES
 ('Ford Focus', 125, 'Blue'),
 ('Ford Focus', 150, 'Red');
 
-UPDATE car SET price = 15000 WHERE id = 1;
-UPDATE car SET price = 13500 WHERE id = 2;
-UPDATE car SET price = 28000 WHERE id = 3;
-UPDATE car SET price = 22000 WHERE id = 4;
-UPDATE car SET price = 14000 WHERE id = 5;
-UPDATE car SET price = 12500 WHERE id = 6;
-UPDATE car SET price = 120000 WHERE id = 7;
-UPDATE car SET price = 95000 WHERE id = 8;
-UPDATE car SET price = 19000 WHERE id = 9;
-UPDATE car SET price = 24000 WHERE id = 10;
+UPDATE car SET price = 15000 WHERE id = 5;
+UPDATE car SET price = 13500 WHERE id = 6;
+UPDATE car SET price = 28000 WHERE id = 7;
+UPDATE car SET price = 22000 WHERE id = 8;
+UPDATE car SET price = 14000 WHERE id = 9;
+UPDATE car SET price = 12500 WHERE id = 10;
+UPDATE car SET price = 120000 WHERE id = 11;
+UPDATE car SET price = 95000 WHERE id = 12;
+UPDATE car SET price = 19000 WHERE id = 13;
+UPDATE car SET price = 24000 WHERE id = 14;
 
