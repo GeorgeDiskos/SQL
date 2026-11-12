@@ -1,0 +1,75 @@
+CREATE TABLE CATEGORIES (
+    category_id NUMBER PRIMARY KEY,
+    category_name VARCHAR2(100) NOT NULL
+);
+
+CREATE TABLE PRODUCTS (
+    product_id NUMBER PRIMARY KEY,
+    product_name VARCHAR2(100) NOT NULL,
+    price NUMBER(8,2),
+    stock NUMBER,
+    category_id NUMBER,
+    CONSTRAINT fk_category FOREIGN KEY (category_id) REFERENCES CATEGORIES(category_id)
+);
+
+INSERT INTO CATEGORIES VALUES (1, 'Υπολογιστές');
+INSERT INTO CATEGORIES VALUES (2, 'Κινητά');
+INSERT INTO CATEGORIES VALUES (3, 'Περιφερειακά');
+
+INSERT INTO PRODUCTS VALUES (1, 'Laptop Lenovo', 850.00, 12, 1);
+INSERT INTO PRODUCTS VALUES (2, 'Desktop HP', 650.00, 5, 1);
+INSERT INTO PRODUCTS VALUES (3, 'Samsung Galaxy', 420.00, 0, 2);
+INSERT INTO PRODUCTS VALUES (4, 'iPhone', 950.00, 8, 2);
+INSERT INTO PRODUCTS VALUES (5, 'Logitech Mouse', 35.00, 25, 3);
+INSERT INTO PRODUCTS VALUES (6, 'Mechanical Keyboard', 120.00, 3, 3);
+
+SELECT * FROM CATEGORIES;
+SELECT * FROM PRODUCTS;
+COMMIT;
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_product_id     NUMBER := 6;
+    v_prod_name      PRODUCTS.product_name%TYPE;
+    v_cat_name       CATEGORIES.category_name%TYPE;
+    v_price          PRODUCTS.price%TYPE;
+    v_stock          PRODUCTS.stock%TYPE;
+    v_price_category VARCHAR2(50);
+    v_stock_status   VARCHAR2(50);
+BEGIN
+    SELECT p.product_name, c.category_name, p.price, p.stock
+    INTO v_prod_name, v_cat_name, v_price, v_stock
+    FROM PRODUCTS p
+    INNER JOIN CATEGORIES c ON p.category_id = c.category_id
+    WHERE p.product_id = v_product_id;
+
+    IF v_price >= 800 THEN
+        v_price_category := 'Ακριβό προϊόν';
+    ELSIF v_price >= 300 THEN
+        v_price_category := 'Μεσαίας τιμής';
+    ELSE
+        v_price_category := 'Οικονομικό προϊόν';
+    END IF;
+
+    IF v_stock = 0 THEN
+        v_stock_status := 'Μη διαθέσιμο';
+    ELSIF v_stock BETWEEN 1 AND 5 THEN
+        v_stock_status := 'Περιορισμένο απόθεμα';
+    ELSE
+        v_stock_status := 'Άμεσα διαθέσιμο';
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Προϊόν: ' || v_prod_name);
+    DBMS_OUTPUT.PUT_LINE('Κατηγορία: ' || v_cat_name);
+    DBMS_OUTPUT.PUT_LINE('Τιμή: ' || v_price || ' €');
+    DBMS_OUTPUT.PUT_LINE('Απόθεμα: ' || v_stock || ' τεμάχια');
+    DBMS_OUTPUT.PUT_LINE('----------------------------');
+    DBMS_OUTPUT.PUT_LINE('Κατηγορία τιμής: ' || v_price_category);
+    DBMS_OUTPUT.PUT_LINE('Διαθεσιμότητα: ' || v_stock_status);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Σφάλμα: Το προϊόν δεν βρέθηκε!');
+END;
+/
